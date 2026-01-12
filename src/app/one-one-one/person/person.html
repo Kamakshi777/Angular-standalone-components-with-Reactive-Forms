@@ -1,0 +1,34 @@
+<p>person works!</p>
+
+<form [formGroup]="personForm" (ngSubmit)="submitForm()">
+
+  <h3>Person Details</h3>
+
+  <input type="text" formControlName="name" placeholder="Name">
+  <input type="number" formControlName="age" placeholder="Age">
+  <input type="email" formControlName="email" placeholder="Email">
+
+  <h3>Address</h3>
+
+  <div formGroupName="address">
+    <input type="text" formControlName="street" placeholder="Street">
+    <input type="text" formControlName="city" placeholder="City">
+    <input type="text" formControlName="pincode" placeholder="Pincode">
+  </div>
+
+  <button type="submit">
+    {{ editIndex === null ? 'Add Person' : 'Update Person' }}
+  </button>
+
+</form>
+
+<hr>
+
+<ul>
+  <li *ngFor="let p of persons; let i = index">
+    <strong>{{ p.name }}</strong> - {{ p.age }} - {{ p.email }} <br>
+    {{ p.address.street }}, {{ p.address.city }} - {{ p.address.pincode }}
+    <br>
+    <button (click)="editPerson(i)">Edit</button>
+  </li>
+</ul>
